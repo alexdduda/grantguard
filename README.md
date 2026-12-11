@@ -1,6 +1,6 @@
 # GrantGuard
 
-A corruption-resistant algorithm for government grant and contract allocation. Built, stress-tested, and iteratively improved across six versions using mechanism design theory, Byzantine fault tolerance, and Monte Carlo simulation calibrated to real EU, US, and Canadian procurement data.
+An algorithm for government grant and contract allocation, designed to resist corruption. Six design versions (V1–V6) used mechanism design theory, Byzantine fault tolerance, and Monte Carlo simulation calibrated to real EU, US, and Canadian procurement data. An adversarial audit (V7–V11) then retested those claims and revised several of them.
 
 ---
 
@@ -10,7 +10,7 @@ Government procurement loses an estimated 20-25% of spending to corruption annua
 
 The system is stress-tested against 15 attack vectors, 7 based on empirically documented patterns from EU Structural Funds, FPDS-NG, and PSPC audit data, and 8 forward-looking scenarios including LLM-assisted proposal gaming, state-actor reviewer infiltration, and AI-induced score homogeneity.
 
-The original V3–V6 design reported resistance to 12 of 15 attack vectors. A later independent adversarial audit (V7–V11, see [AUDIT_FINDINGS.md](AUDIT_FINDINGS.md)) found several of those "resistant" claims were overstated — the original tests largely graded their own homework. Under adaptive adversaries the detection layer turned out to be decorative, Krum was dominated by a plain median, and the surviving defenses (COI-dispersion, confidential rubric, per-entity caps, value-aggregation) all degrade to one binding dependency: **the quality of the identity/relationship graph** (COI links, beneficial ownership, entity resolution). That is an institutional/data asset, not an algorithm. Read the audit before relying on any single headline number here.
+The original V3–V6 design reported resistance to 12 of 15 attack vectors. A later independent adversarial audit (V7–V11, see [AUDIT_FINDINGS.md](AUDIT_FINDINGS.md)) found several of those "resistant" claims were overstated: the original tests largely graded their own homework. Under adaptive adversaries the detection layer turned out to be decorative, Krum was dominated by a plain median, and the surviving defenses (COI-dispersion, confidential rubric, per-entity caps, value-aggregation) all degrade to one binding dependency: **the quality of the identity/relationship graph** (COI links, beneficial ownership, entity resolution). That is an institutional/data asset, not an algorithm. Read the audit before relying on any single headline number here.
 
 ---
 
@@ -43,7 +43,7 @@ grantguard/
 └── README.md
 ```
 
-New here? Read [HOW_IT_WORKS.md](HOW_IT_WORKS.md) first — it explains the two
+New here? Read [HOW_IT_WORKS.md](HOW_IT_WORKS.md) first. It explains the two
 separate graphs (COI vs commit-reveal), who can see what, how the relationship
 graph is actually sourced, and why the "economically irrational" claim is an
 inequality (and where it breaks).
@@ -172,11 +172,11 @@ node docs/grantguard_docs.js
 
 The adversarial audit (V7–V11) materially revised this list. See [AUDIT_FINDINGS.md](AUDIT_FINDINGS.md) for the full numbers.
 
-**Entity/relationship-data dependency (the binding constraint).** Across six independent attack vectors, every surviving defense — COI-dispersion assignment, per-entity submission caps, related-award value aggregation — degrades in proportion to how incomplete the identity/relationship graph is. With realistic COI coverage (~0.25–0.5), a co-assigned ring of 4–5 funds a mediocre proposal 30–90% of the time. This is a data/institutional limit, not an algorithmic one.
+**Entity/relationship-data dependency (the binding constraint).** Across six independent attack vectors, every surviving defense (COI-dispersion assignment, per-entity submission caps, related-award value aggregation) degrades in proportion to how incomplete the identity/relationship graph is. With realistic COI coverage (~0.25–0.5), a co-assigned ring of 4–5 funds a mediocre proposal 30–90% of the time. This is a data/institutional limit, not an algorithmic one.
 
 **Specification / LLM gaming.** The two-layer confidential rubric mitigates but does not resist gaming, and an *adaptive* gamer evades the uniformity detector (recall collapses ~86%→35%). The confidential rubric also decays toward useless as its dimension pool leaks across rounds, so it requires continuous rotation.
 
-**Coordinated collusion under thin oversight.** A reviewer ring that meets/exceeds the Byzantine tolerance `f` defeats robust aggregation outright; a majority ring defeats every aggregator tested. Detection (CIM/CRS) was found to be effectively decorative — decoupling it changed corruption penetration by <0.3% — and Krum specifically was dominated by a plain median on both robustness and clean-data quality.
+**Coordinated collusion under thin oversight.** A reviewer ring that meets/exceeds the Byzantine tolerance `f` defeats robust aggregation outright; a majority ring defeats every aggregator tested. Detection (CIM/CRS) was found to be effectively decorative (decoupling it changed corruption penetration by <0.3%), and Krum specifically was dominated by a plain median on both robustness and clean-data quality.
 
 **Democratic / institutional capture.** Reviewers favoring politically connected applicants is detectable only in retrospect; full institutional capture survives no within-system mechanism. Unchanged from the original assessment.
 
